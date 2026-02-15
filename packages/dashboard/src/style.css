@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a36;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a48;
+  }
+
+  ::selection {
+    background: rgba(168, 85, 247, 0.3);
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-900 rounded-2xl border border-surface-700/50 shadow-card;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-surface-600 hover:shadow-glow;
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold tracking-tight;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-green {
+    @apply badge bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20;
+  }
+
+  .badge-purple {
+    @apply badge bg-accent-purple/10 text-accent-purple-light ring-1 ring-accent-purple/20;
+  }
+
+  .badge-gold {
+    @apply badge bg-accent-gold/10 text-accent-gold-light ring-1 ring-accent-gold/20;
+  }
+
+  .badge-red {
+    @apply badge bg-red-500/10 text-red-400 ring-1 ring-red-500/20;
+  }
+
+  .sidebar-icon {
+    @apply w-10 h-10 flex items-center justify-center rounded-xl transition-all duration-200 text-gray-500 hover:text-accent-purple-light hover:bg-surface-750;
+  }
+
+  .sidebar-icon-active {
+    @apply sidebar-icon text-accent-purple bg-accent-purple/10 shadow-glow;
+  }
+
+  .dot-pulse {
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+}

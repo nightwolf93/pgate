@@ -1,0 +1,17 @@
+services:
+  pgate:
+    build: .
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      PGATE_DOMAIN: tunnel.example.com
+      PGATE_TLS_MODE: none     # Change to "manual" or "auto" for production
+      PGATE_HTTP_PORT: 80
+      PGATE_HTTPS_PORT: 443
+      PGATE_DASHBOARD_ENABLED: "true"
+      # PGATE_TLS_CERT_FILE: /certs/fullchain.pem
+      # PGATE_TLS_KEY_FILE: /certs/privkey.pem
+    volumes:
+      - ./certs:/app/certs
+    restart: unless-stopped

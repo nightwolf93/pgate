@@ -1,0 +1,28 @@
+{
+  "name": "pgate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source gateway tunnel (ngrok alternative) in Node.js/TypeScript",
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev:server": "pnpm --filter @pgate/server dev",
+    "dev:client": "pnpm --filter @pgate/client dev",
+    "dev:dashboard": "pnpm --filter @pgate/dashboard dev",
+    "dev:worker": "pnpm --filter @pgate/worker dev",
+    "deploy:worker": "pnpm --filter @pgate/dashboard build && pnpm --filter @pgate/worker deploy",
+    "clean": "pnpm -r clean"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "vue-demi",
+      "sharp"
+    ]
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.65.0"
+  }
+}
